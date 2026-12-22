@@ -1,0 +1,64 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 import pandas as pd\line
+from sklearn.model_selection import train_test_split\line
+from sklearn.linear_model import LogisticRegression\line
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report\line
+\line
+# Create dataset\line
+data = \{\line
+    'Study_Hours': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\line
+    'Attendance': [40, 45, 50, 55, 60, 65, 70, 75, 85, 90],\line
+    'Result': [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]\line
+\}\line
+\line
+# Convert into DataFrame\line
+df = pd.DataFrame(data)\line
+\line
+print("Dataset:")\line
+print(df)\line
+\line
+# Independent and dependent variables\line
+X = df[['Study_Hours', 'Attendance']]\line
+Y = df['Result']\line
+\line
+# Split dataset\line
+X_train, X_test, Y_train, Y_test = train_test_split(\line
+    X, Y, test_size=0.2, random_state=42\line
+)\line
+\line
+# Create and train model\line
+model = LogisticRegression()\line
+model.fit(X_train, Y_train)\line
+\line
+# Predict result\line
+Y_pred = model.predict(X_test)\line
+\line
+# Display predictions\line
+print("\\\\nActual Results:", list(Y_test))\line
+print("Predicted Results:", list(Y_pred))\line
+\line
+# Evaluate model\line
+print("\\\\nAccuracy:", accuracy_score(Y_test, Y_pred))\line
+\line
+print("\\\\nConfusion Matrix:")\line
+print(confusion_matrix(Y_test, Y_pred))\line
+\line
+print("\\\\nClassification Report:")\line
+print(classification_report(Y_test, Y_pred))\line
+\line
+# Predict result for a new student\line
+new_student = pd.DataFrame(\{\line
+    'Study_Hours': [6],\line
+    'Attendance': [75]\line
+\})\line
+\line
+prediction = model.predict(new_student)\line
+\line
+if prediction[0] == 1:\line
+    print("\\\\nStudent Result: PASS")\line
+else:\line
+    print("\\\\nStudent Result: FAIL")\par}
+}
